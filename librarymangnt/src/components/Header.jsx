@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { NavLink, useNavigate, useLocation } from "react-router-dom";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from "../contexts/useAuth";
 import handIcon from "../assets/hand_wave.png";
 import libLogo from "../assets/LibImage.webp";
 import LogoutPopUp from "./LogoutPopUp";

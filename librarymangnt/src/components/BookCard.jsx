@@ -1,14 +1,14 @@
-import React, { useState } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from "../contexts/useAuth.js";
 import { toast } from "react-toastify";
 import api from "./Api.jsx";
 
 const BookCard = ({ book }) => {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [showModal, setShowModal] = useState(false);
-  const backendURL = import.meta.env.VITE_BACKEND_API_URL;
+  // const [showModal, setShowModal] = useState(false);
+  // const backendURL = import.meta.env.VITE_BACKEND_API_URL;
   const razorKey = import.meta.env.VITE_RAZORPAY_KEY;
 
   // Borrow action

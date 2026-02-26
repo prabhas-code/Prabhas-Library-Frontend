@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from "../contexts/useAuth.js";
 import { toast } from "react-toastify";
 import api from "../components/Api.jsx";
 import personIcon from "../assets/person_icon.svg";
@@ -10,8 +10,8 @@ const Profile = () => {
   const { user, setUser } = useAuth();
   const [username, setUsername] = useState(user?.username || "");
   const [fullname, setFullname] = useState(user?.fullname || "");
-  const [email, setEmail] = useState(user?.email || "");
-  const [gender, setGender] = useState(user?.gender || "");
+  const [email] = useState(user?.email || "");
+  const [gender] = useState(user?.gender || "");
   const [profilePhoto, setProfilePhoto] = useState(null);
   const [preview, setPreview] = useState(user?.profilephoto || "");
   const [oldPassword, setOldPassword] = useState("");
@@ -151,6 +151,7 @@ const Profile = () => {
             <input
               type="text"
               value={username}
+              onChange={(e) => setUsername(e.target.value)}
               readOnly
               className="w-full border p-2 rounded-md bg-gray-100 cursor-not-allowed"
             />

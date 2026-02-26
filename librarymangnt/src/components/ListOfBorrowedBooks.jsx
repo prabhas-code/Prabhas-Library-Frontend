@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 const ListOfBorrowedBooks = ({ item }) => {
   const navigate = useNavigate();
-  console.log("Borrowed Item:", item);
+  // console.log("Borrowed Item:", item);
 
   return (
     <div className="shadow-[0_0_10px_white]  hover:shadow-[0_0_20px_white] transition-opacity duration-300 bg-gray-200 rounded-lg border border-gray-300">

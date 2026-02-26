@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import api from "../../components/Api";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../contexts/AuthContext";
+import { useAuth } from "../../contexts/useAuth.js";
 
 const AddBook = () => {
   const { user } = useAuth();
@@ -21,7 +21,8 @@ const AddBook = () => {
   const [thumbnail, setThumbnail] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  // handle text input changes
+  const [aiLoading, setAiLoading] = useState(false);
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -29,12 +30,10 @@ const AddBook = () => {
     });
   };
 
-  // handle image upload
   const handleFileChange = (e) => {
     setThumbnail(e.target.files[0]);
   };
 
-  // handle form submit
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -57,7 +56,6 @@ const AddBook = () => {
 
       toast.success(res.data.message || "Book added successfully 📚");
 
-      // reset form
       setFormData({
         name: "",
         author: "",
@@ -76,6 +74,34 @@ const AddBook = () => {
       );
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleGenerateAI = async () => {
+    if (!formData.name) {
+      toast.warning("Please enter book title first");
+      return;
+    }
+
+    setAiLoading(true);
+
+    try {
+      const res = await api.post("/ai/generate-description", {
+        title: formData.name,
+        genre: formData.genre,
+      });
+
+      setFormData((prev) => ({
+        ...prev,
+        description: res.data.description,
+      }));
+
+      toast.success("Description generated ✨");
+    } catch (error) {
+      console.error("Unexpected AI error:", error);
+      toast.error("Unexpected error occurred");
+    } finally {
+      setAiLoading(false);
     }
   };
 
@@ -134,18 +160,24 @@ const AddBook = () => {
 
           {/* Description */}
           <div>
-            <label className="block text-gray-600 mb-1 font-medium">
-              Description
-            </label>
+            <label className="block font-semibold mb-2">Description</label>
+
             <textarea
               name="description"
               value={formData.description}
               onChange={handleChange}
-              rows="3"
-              placeholder="Write a short description about the book..."
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring focus:ring-blue-200 resize-none"
-              required
-            ></textarea>
+              className="w-full p-3 border rounded-lg"
+              rows={5}
+            />
+
+            <button
+              type="button"
+              onClick={handleGenerateAI}
+              disabled={aiLoading}
+              className="mt-2 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm"
+            >
+              {aiLoading ? "Generating..." : "✨ Generate with AI"}
+            </button>
           </div>
 
           {/* Price */}

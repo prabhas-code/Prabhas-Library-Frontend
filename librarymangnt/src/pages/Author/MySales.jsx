@@ -17,6 +17,7 @@ const MySales = () => {
         });
       } catch (error) {
         toast.error("Failed to load sales data");
+        console.error("Error fetching sales", error);
       }
     };
     fetchSales();

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
-import api from "../components/Api.jsx";
+import api from "../../services/api.js";
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState("");

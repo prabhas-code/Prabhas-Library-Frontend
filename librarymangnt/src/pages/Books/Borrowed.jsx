@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 
 import axios from "axios";
-import BorrowedBooksItem from "../components/ListOfBorrowedBooks";
-import Loader from "../components/Loader";
+import BorrowedBooksItem from "../../components/books/ListOfBorrowedBooks";
+import Loader from "../../components/ui/Loader";
 
 const Borrowed = () => {
   const [listOfBorrowedBooks, setListOfBorrowedBooks] = useState([]);

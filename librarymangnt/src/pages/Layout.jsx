@@ -1,15 +1,11 @@
 import Headers from "../components/Header";
-import Home from "./Home";
-import Cookies from "js-cookie";
-
-import BookCard from "../components/BookCard";
 import { Outlet } from "react-router-dom";
-import { useAuth } from "../contexts/useAuth.js";
+import { useSelector } from "react-redux";
 import AuthorDashboard from "./Author/AuthorDashboard";
 import Footer from "../components/Footer";
 
 const Layout = () => {
-  const { user } = useAuth();
+  const user = useSelector((state) => state.auth.user);
   if (user && user.role === "author") {
     return (
       <div>

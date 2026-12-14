@@ -1,6 +1,6 @@
 // src/pages/Author/UpdateBook.jsx
 import React, { useEffect, useState } from "react";
-import api from "../../components/Api";
+import api from "../../services/api.js";
 import { toast } from "react-toastify";
 import { useParams, useNavigate } from "react-router-dom";
 

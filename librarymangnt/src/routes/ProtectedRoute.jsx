@@ -1,11 +1,12 @@
 import React from "react";
-import { useAuth } from "../contexts/useAuth.js";
+
 import { Navigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 const ProtectedRoute = ({ children }) => {
-  const { user, authReady } = useAuth(); // Destructure authReady from the context
+  const user = useSelector((state) => state.auth.user); // Destructure authReady from the context
 
-  if (!authReady) {
+  if (!user) {
     // Show a loading state until the auth check is complete
     return <div>Loading...</div>;
   }

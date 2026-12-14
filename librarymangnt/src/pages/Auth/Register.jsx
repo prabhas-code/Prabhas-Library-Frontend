@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import personIcon from "../assets/person_icon.svg";
-import mailIcon from "../assets/mail_icon.svg";
-import lockIcon from "../assets/lock_icon.svg";
+import personIcon from "../../assets/person_icon.svg";
+import mailIcon from "../../assets/mail_icon.svg";
+import lockIcon from "../../assets/lock_icon.svg";
 import { toast } from "react-toastify";
 
 const Register = () => {
@@ -172,6 +172,12 @@ const Register = () => {
                 </option>
               </select>
             </div>
+            <input
+              type="file"
+              name="profilephoto"
+              onChange={(e) => setProfilePhoto(e.target.files[0])}
+              className="text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-500 file:text-white hover:file:bg-blue-600 transition cursor-pointer"
+            />
 
             {/* Submit Button */}
             <button

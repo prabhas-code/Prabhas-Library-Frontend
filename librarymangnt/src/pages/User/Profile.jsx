@@ -1,13 +1,20 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { useAuth } from "../contexts/useAuth.js";
+
 import { toast } from "react-toastify";
-import api from "../components/Api.jsx";
-import personIcon from "../assets/person_icon.svg";
-import LogoutPopUp from "../components/LogoutPopUp.jsx";
+import api from "../../services/api.js";
+import personIcon from "../../assets/person_icon.svg";
+import LogoutPopUp from "../../components/ui/LogoutPopUp.jsx";
+import { useDispatch, useSelector } from "react-redux";
+import { setUser } from "../../redux/slices/authSlice.js";
+import { logoutUser } from "../../redux/slices/authSlice.js";
+import { useNavigate } from "react-router-dom";
 
 const Profile = () => {
-  const { user, setUser } = useAuth();
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const user = useSelector((state) => state.auth.user);
+
   const [username, setUsername] = useState(user?.username || "");
   const [fullname, setFullname] = useState(user?.fullname || "");
   const [email] = useState(user?.email || "");
@@ -43,8 +50,8 @@ const Profile = () => {
         headers: { "Content-Type": "multipart/form-data" },
       });
 
-      setUser(res.data.data);
-      localStorage.setItem("user", JSON.stringify(res.data.data));
+      dispatch(setUser(res.data.data));
+
       toast.success("Profile updated successfully 🎉");
     } catch (error) {
       console.log(error);
@@ -58,7 +65,7 @@ const Profile = () => {
       const res = await api.put(
         "/user/change-password",
         { oldPassword, newPassword },
-        { withCredentials: true }
+        { withCredentials: true },
       );
       toast.success(res.data.message || "Password updated successfully ✅");
       setOldPassword("");
@@ -74,17 +81,19 @@ const Profile = () => {
       await axios.post(
         "http://localhost:8000/logout",
         {},
-        { withCredentials: true }
+        { withCredentials: true },
       );
+      dispatch(logoutUser());
+      navigate("/login");
+      toast.success("Logged out successfully");
     } catch (error) {
       console.log(
         "Error during logout:",
-        error.response?.data?.error || "Unknown error"
+        error.response?.data?.error || "Unknown error",
       );
+      toast.error("Logout failed");
     } finally {
       setShowLogoutPopUp(false);
-      setUser(null);
-      localStorage.removeItem("user");
     }
   };
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import api from "../components/Api";
-import Loader from "../components/Loader";
+import api from "../../services/api.js";
+import Loader from "../../components/ui/Loader.jsx";
 import { BookOpenCheck } from "lucide-react";
 
 const Returned = () => {

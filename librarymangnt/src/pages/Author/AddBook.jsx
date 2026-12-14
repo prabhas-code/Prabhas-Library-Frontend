@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-import api from "../../components/Api";
+import api from "../../services/api.js";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../contexts/useAuth.js";
+import { useSelector } from "react-redux";
 
 const AddBook = () => {
-  const { user } = useAuth();
+  const user = useSelector((state) => state.auth.user);
 
   const navigate = useNavigate();
 
@@ -70,7 +70,7 @@ const AddBook = () => {
       setTimeout(() => navigate("/author-dashboard"), 1000);
     } catch (err) {
       toast.error(
-        err.response?.data?.message || "Failed to add book. Try again."
+        err.response?.data?.message || "Failed to add book. Try again.",
       );
     } finally {
       setLoading(false);

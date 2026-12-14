@@ -2,12 +2,12 @@
 import { useLocation } from "react-router-dom";
 import { toast } from "react-toastify";
 
-import { useAuth } from "../contexts/useAuth.js";
 import axios from "axios";
+import { useSelector } from "react-redux";
 // import api from "../components/Api.jsx";
 
 const Return = () => {
-  const { user } = useAuth();
+  const user = useSelector((state) => state.auth.user);
 
   const backendURL = import.meta.env.VITE_BACKEND_API_URL;
   // console.log("user", user);
@@ -25,14 +25,14 @@ const Return = () => {
         { transaction_id: item._id },
         {
           withCredentials: true,
-        }
+        },
       );
       // console.log("book return response", response);
       toast.success(response.data.message);
     } catch (error) {
       console.error(
         "Error returning book",
-        error.response?.data?.message || error.message
+        error.response?.data?.message || error.message,
       );
       toast.error(error.response?.data?.message || "Something went wrong.");
     }
@@ -109,7 +109,7 @@ const Return = () => {
           <p>
             <b>Return At:</b>{" "}
             {new Date(
-              Date.now() + 15 * 24 * 60 * 60 * 1000
+              Date.now() + 15 * 24 * 60 * 60 * 1000,
             ).toLocaleDateString()}
             (<span className="text-red-600">After 15 days</span>)
           </p>

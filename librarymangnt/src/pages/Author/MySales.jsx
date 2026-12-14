@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import api from "../../components/Api";
+import api from "../../services/api.js";
 import { toast } from "react-toastify";
 
 const MySales = () => {
@@ -59,7 +59,9 @@ const MySales = () => {
               {sales.map((s) => (
                 <tr key={s._id} className="border-t hover:bg-gray-50">
                   <td className="px-6 py-3">{s.book.name}</td>
-                  <td className="px-6 py-3">{s.user.fullname}</td>
+                  <td className="px-6 py-3">
+                    {s.user?.fullname || "Unknown User"}
+                  </td>
                   <td className="px-6 py-3 text-indigo-600 font-semibold">
                     ₹{s.amount}
                   </td>

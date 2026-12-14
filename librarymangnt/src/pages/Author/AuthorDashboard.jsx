@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import { BookOpen, BarChart3, IndianRupee } from "lucide-react";
-import api from "../../components/Api";
+import api from "../../services/api.js";
 
 const AuthorDashboard = () => {
   const [books, setBooks] = useState([]);

@@ -1,11 +1,12 @@
 import axios from "axios";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../contexts/useAuth.js";
+import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import mailIcon from "../assets/mail_icon.svg";
-import lockIcon from "../assets/lock_icon.svg";
+import mailIcon from "../../assets/mail_icon.svg";
+import lockIcon from "../../assets/lock_icon.svg";
+import { setUser } from "../../redux/slices/authSlice";
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -13,7 +14,8 @@ const Login = () => {
     password: "",
   });
   const backendURL = import.meta.env.VITE_BACKEND_API_URL;
-  const { setUser } = useAuth();
+  const dispatch = useDispatch();
+
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -28,8 +30,7 @@ const Login = () => {
       });
 
       const userData = response.data.userData;
-      setUser(userData);
-      localStorage.setItem("user", JSON.stringify(userData));
+      dispatch(setUser(userData));
 
       toast.success(response.data.message || "Login successful 🎉");
 
@@ -43,7 +44,7 @@ const Login = () => {
     } catch (error) {
       console.error(error);
       toast.error(
-        error.response?.data?.message || "Something went wrong during login"
+        error.response?.data?.message || "Something went wrong during login",
       );
     }
   };

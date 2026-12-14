@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate, useLocation, Outlet } from "react-router-dom";
-import { useAuth } from "../../contexts/useAuth.js";
+
 import { toast } from "react-toastify";
 import libLogo from "../../assets/LibImage.webp";
 import {
@@ -12,10 +12,13 @@ import {
   DollarSign,
   User,
 } from "lucide-react";
-import api from "../../components/Api";
+import api from "../../services/api.js";
+import { useSelector, useDispatch } from "react-redux";
+import { logoutUser } from "../../redux/slices/authSlice";
 
 const AuthorLayout = () => {
-  const { user, setUser } = useAuth();
+  const user = useSelector((state) => state.auth.user);
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -23,8 +26,10 @@ const AuthorLayout = () => {
   const handleLogout = async () => {
     try {
       await api.post("/logout");
-      localStorage.removeItem("user");
-      setUser(null);
+      dispatch(logoutUser());
+
+      toast.success("Logged out successfully 👋");
+
       toast.success("Logged out successfully 👋");
       navigate("/login");
     } catch (err) {
@@ -117,7 +122,7 @@ const AuthorLayout = () => {
           <button
             onClick={() => handleNavigate("/author-dashboard")}
             className={`flex items-center gap-3 px-4 py-2 rounded transition-all duration-200 ${isActive(
-              "/author-dashboard"
+              "/author-dashboard",
             )}`}
           >
             <LayoutDashboard size={18} /> Dashboard
@@ -126,7 +131,7 @@ const AuthorLayout = () => {
           <button
             onClick={() => handleNavigate("/createbook")}
             className={`flex items-center gap-3 px-4 py-2 rounded transition-all duration-200 ${isActive(
-              "/createbook"
+              "/createbook",
             )}`}
           >
             <Plus size={18} /> Add Book
@@ -135,7 +140,7 @@ const AuthorLayout = () => {
           <button
             onClick={() => handleNavigate("/mybooks")}
             className={`flex items-center gap-3 px-4 py-2 rounded transition-all duration-200 ${isActive(
-              "/mybooks"
+              "/mybooks",
             )}`}
           >
             <BookOpen size={18} /> My Books
@@ -144,7 +149,7 @@ const AuthorLayout = () => {
           <button
             onClick={() => handleNavigate("/mysales")}
             className={`flex items-center gap-3 px-4 py-2 rounded transition-all duration-200 ${isActive(
-              "/mysales"
+              "/mysales",
             )}`}
           >
             <DollarSign size={18} /> My Sales

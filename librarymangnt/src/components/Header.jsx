@@ -2,10 +2,9 @@
 
 import React, { useState } from "react";
 import { NavLink, useNavigate, useLocation } from "react-router-dom";
-import { useAuth } from "../contexts/useAuth";
 import handIcon from "../assets/hand_wave.png";
 import libLogo from "../assets/LibImage.webp";
-import LogoutPopUp from "./LogoutPopUp";
+import LogoutPopUp from "./ui/LogoutPopUp";
 import axios from "axios";
 import { toast } from "react-toastify";
 import {
@@ -16,9 +15,13 @@ import {
   ShoppingBag,
   LayoutDashboard,
 } from "lucide-react";
+import { useDispatch, useSelector } from "react-redux";
+
+import { logoutUser } from "../redux/slices/authSlice";
 
 const Headers = () => {
-  const { user, setUser } = useAuth();
+  const dispatch = useDispatch();
+  const user = useSelector((state) => state.auth.user);
   const [profileOpen, setprofileOpen] = useState(false);
   const [showLogoutPopUp, setShowLogoutPopUp] = useState(false);
   const [query, setQuery] = useState("");
@@ -40,7 +43,7 @@ const Headers = () => {
     try {
       const res = await axios.get(
         `http://localhost:8000/searchbooks?query=${query}`,
-        { withCredentials: true }
+        { withCredentials: true },
       );
       navigate("/searchbooks", { state: { results: res.data.books, query } });
       setQuery("");
@@ -56,17 +59,18 @@ const Headers = () => {
       await axios.post(
         "http://localhost:8000/logout",
         {},
-        { withCredentials: true }
+        { withCredentials: true },
       );
     } catch (error) {
       console.log(
         "Error during logout:",
-        error.response?.data?.error || "Unknown error"
+        error.response?.data?.error || "Unknown error",
       );
     } finally {
       setShowLogoutPopUp(false);
-      setUser(null);
-      localStorage.removeItem("user");
+      dispatch(logoutUser());
+      toast.success("Logged out successfully");
+      navigate("/login");
     }
   };
 

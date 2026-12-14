@@ -2,12 +2,13 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { toast } from "react-toastify";
-import { useAuth } from "../contexts/useAuth.js";
-import api from "../components/Api.jsx";
+
+import api from "../../services/api.js";
+import { useSelector } from "react-redux";
 
 const BookDetails = () => {
   const { id } = useParams();
-  const { user } = useAuth();
+  const user = useSelector((state) => state.auth.user);
   const navigate = useNavigate();
 
   const [book, setBook] = useState(null);

@@ -1,12 +1,13 @@
 import { useLocation } from "react-router-dom";
 import { Star } from "lucide-react";
-import { useAuth } from "../contexts/useAuth.js";
+
 import axios from "axios";
 import { toast } from "react-toastify";
+import { useSelector } from "react-redux";
 
 const Borrow = () => {
   const { state } = useLocation();
-  const { user } = useAuth();
+  const user = useSelector((state) => state.auth.user);
   const backendURL = import.meta.env.VITE_BACKEND_API_URL;
   // console.log("user", user);
 
@@ -123,7 +124,7 @@ const Borrow = () => {
                 day: "2-digit",
                 month: "2-digit",
                 year: "numeric",
-              }
+              },
             )}{" "}
             (<span className="text-red-600">After 15 days</span>)
           </p>

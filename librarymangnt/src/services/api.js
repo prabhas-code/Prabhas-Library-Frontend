@@ -13,12 +13,12 @@ api.interceptors.response.use(
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
 
-      await api.post("/refresh"); // ✅ FIXED
+      await api.post("/refresh"); //
       return api(originalRequest);
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 
 export default api;

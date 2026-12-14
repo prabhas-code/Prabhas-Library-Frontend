@@ -1,25 +1,25 @@
 // Dashboard.jsx
 import React, { useState, useEffect } from "react";
-import { useAuth } from "../contexts/useAuth.js";
+import { useSelector } from "react-redux";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import Loader from "../components/Loader";
+import Loader from "../../components/ui/Loader";
 
 const Dashboard = ({
   borrowedBooks: borrowedProp,
   returnedBooks: returnedProp,
 }) => {
   // support both shapes: useAuth() => { user, setUser } OR just user
-  const auth = useAuth();
-  const user = auth?.user ?? auth;
+
+  const user = useSelector((state) => state.auth.user);
   const navigate = useNavigate();
   const backendURL = import.meta.env.VITE_BACKEND_API_URL;
 
   const [borrowedBooks, setBorrowedBooks] = useState(
-    Array.isArray(borrowedProp) ? borrowedProp : []
+    Array.isArray(borrowedProp) ? borrowedProp : [],
   );
   const [returnedBooks, setReturnedBooks] = useState(
-    Array.isArray(returnedProp) ? returnedProp : []
+    Array.isArray(returnedProp) ? returnedProp : [],
   );
   const [loading, setLoading] = useState(false);
 
@@ -204,7 +204,7 @@ const Dashboard = ({
                   <p className="text-xs text-gray-400">
                     Returned At:{" "}
                     {formatDate(
-                      item.returnedAt ?? item.updatedAt ?? item.returnAt
+                      item.returnedAt ?? item.updatedAt ?? item.returnAt,
                     )}
                   </p>
                 </div>

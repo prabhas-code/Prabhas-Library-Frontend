@@ -1,6 +1,6 @@
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import BookCard from "../components/BookCard";
+import BookCard from "../books/BookCard";
 
 const SearchResults = () => {
   const { state } = useLocation();

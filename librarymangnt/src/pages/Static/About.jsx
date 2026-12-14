@@ -1,6 +1,6 @@
 import React from "react";
 import { BookOpen, Users, Target, Heart } from "lucide-react";
-import libraryImg from "../assets/LibImage.webp"; // 📸 add any image to /src/assets/
+import libraryImg from "../../assets/library.jpeg"; // 📸 add any image to /src/assets/
 
 const About = () => {
   return (

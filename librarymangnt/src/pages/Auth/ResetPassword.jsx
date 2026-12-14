@@ -1,27 +1,32 @@
 import React, { useState } from "react";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
-import api from "../components/Api.jsx";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import api from "../../services/api.js";
 
 const ResetPassword = () => {
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [loading, setLoading] = useState(false);
+
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const token = searchParams.get("token");
 
   const handleReset = async (e) => {
     e.preventDefault();
-    if (password !== confirm) return toast.error("Passwords do not match!");
+
+    if (!token) {
+      toast.error("Reset token missing");
+      navigate("/forgot-password");
+      return;
+    }
+
+    if (password !== confirm) {
+      return toast.error("Passwords do not match!");
+    }
 
     try {
       setLoading(true);
-
-      const token = localStorage.getItem("resetToken");
-      if (!token) {
-        toast.error("Reset token missing. Verify OTP again.");
-        navigate("/forgot-password");
-        return;
-      }
 
       const res = await api.post("/reset-password", {
         token,
@@ -29,8 +34,6 @@ const ResetPassword = () => {
       });
 
       toast.success(res.data.message);
-
-      localStorage.removeItem("resetToken");
       navigate("/login");
     } catch (err) {
       toast.error(err.response?.data?.message || "Failed to reset password");
@@ -52,7 +55,7 @@ const ResetPassword = () => {
             placeholder="New password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring focus:ring-blue-300"
+            className="w-full px-4 py-2 border rounded-lg"
             required
           />
 
@@ -61,14 +64,14 @@ const ResetPassword = () => {
             placeholder="Confirm new password"
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
-            className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring focus:ring-blue-300"
+            className="w-full px-4 py-2 border rounded-lg"
             required
           />
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-2 rounded-lg cursor-pointer"
+            className="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-2 rounded-lg"
           >
             {loading ? "Resetting..." : "Reset Password"}
           </button>

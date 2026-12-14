@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { Edit, Trash2, BookOpen } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import api from "../../components/Api";
+import api from "../../services/api.js";
 
 const AuthorBooks = () => {
   const [books, setBooks] = useState([]);

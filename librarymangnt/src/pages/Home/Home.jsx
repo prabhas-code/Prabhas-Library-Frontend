@@ -2,18 +2,22 @@
 import React, { useEffect, useState } from "react";
 import Slider from "react-slick";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import BookCard from "../components/BookCard";
-import api from "../components/Api";
+import { MessageCircle } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import BookCard from "../../components/books/BookCard.jsx";
+import api from "../../services/api.js";
 import { toast } from "react-toastify";
-import LibImg1 from "../assets/Lib img1.jpeg";
-import LibImg2 from "../assets/Lib img2.jpeg";
-import LibImg3 from "../assets/Lib img3.jpeg";
+import LibImg1 from "../../assets/Lib img1.jpeg";
+import LibImg2 from "../../assets/Lib img2.jpeg";
+import LibImg3 from "../../assets/Lib img3.jpeg";
+import Pagination from "../../components/ui/Pagination.jsx";
 
 const Home = () => {
   const [booksList, setBookList] = useState([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const carouselItems = [
     {
@@ -68,15 +72,11 @@ const Home = () => {
   const getBooksList = async (pageNum = 1) => {
     try {
       setLoading(true);
+
       const res = await api.get(`/allbooks?page=${pageNum}&limit=8`);
       const data = res.data;
 
-      if (pageNum === 1) {
-        setBookList(data.books);
-      } else {
-        setBookList((prev) => [...prev, ...data.books]);
-      }
-
+      setBookList(data.books); // ✅ replace items
       setTotalPages(data.totalPages);
       setPage(data.currentPage);
     } catch (error) {
@@ -85,6 +85,10 @@ const Home = () => {
     } finally {
       setLoading(false);
     }
+  };
+  const handlePageChange = (pageNum) => {
+    if (pageNum < 1 || pageNum > totalPages) return;
+    getBooksList(pageNum);
   };
 
   useEffect(() => {
@@ -128,18 +132,11 @@ const Home = () => {
               ))}
             </div>
 
-            {/* 🔹 View More */}
-            {page < totalPages && (
-              <div className="flex justify-center mt-8 md:mt-10 mb-10">
-                <button
-                  onClick={() => getBooksList(page + 1)}
-                  disabled={loading}
-                  className="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-semibold shadow-md cursor-pointer"
-                >
-                  {loading ? "Loading..." : "View More"}
-                </button>
-              </div>
-            )}
+            <Pagination
+              page={page}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+            />
           </>
         ) : (
           <p className="text-center text-gray-600 text-lg">
@@ -147,6 +144,13 @@ const Home = () => {
           </p>
         )}
       </div>
+      <button
+        onClick={() => navigate("/chatbot")}
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-full shadow-lg transition-all duration-300 cursor-pointer"
+      >
+        <MessageCircle size={22} />
+        <span className="font-medium">AI Assistant</span>
+      </button>
     </div>
   );
 };

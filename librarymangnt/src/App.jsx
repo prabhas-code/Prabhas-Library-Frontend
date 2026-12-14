@@ -1,56 +1,66 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { AuthProvider } from "./contexts/AuthProvider.jsx";
-import { useAuth } from "./contexts/useAuth.js";
+import { lazy, Suspense } from "react";
 import Layout from "./pages/Layout";
-import DashBoard from "./pages/DashBoard";
-import Borrowed from "./pages/Borrowed";
-import Returned from "./pages/Returned";
-import Home from "./pages/Home";
-import Borrow from "./pages/Borrow";
-import Return from "./pages/Return";
-import Profile from "./pages/Profile";
-import Register from "./pages/Register";
-import Login from "./pages/Login";
-import ProtectedRoute from "./ProtectedRoute/ProtectedRoute";
+
+// Home
+const Home = lazy(() => import("./pages/Home/Home.jsx"));
+
+// Book Pages
+const Borrowed = lazy(() => import("./pages/Books/Borrowed"));
+const Returned = lazy(() => import("./pages/Books/Returned"));
+const Borrow = lazy(() => import("./pages/Books/Borrow"));
+const Return = lazy(() => import("./pages/Books/Return"));
+import BookDetails from "./pages/Books/BookDetails";
+
+// AUTH Pages
+import Register from "./pages/Auth/Register";
+import Login from "./pages/Auth/Login";
+import ForgotPassword from "./pages/Auth/ForgotPassword";
+import ResetPassword from "./pages/Auth/ResetPassword";
+
+//Routes
+import ProtectedRoute from "./routes/ProtectedRoute";
+
+// AUTHOR Pages
 import AuthorDashBoard from "./pages/Author/AuthorDashboard";
-import AddBook from "./pages/Author/AddBook";
+const AddBook = lazy(() => import("./pages/Author/AddBook"));
 import UpdateBook from "./pages/Author/UpdateBook";
-import MyPurchases from "./pages/MyPurchases";
-import MySales from "./pages/Author/MySales";
-import ScrollToTop from "./components/ScrollToTop";
-import About from "./pages/About";
-
-import ForgotPassword from "./pages/ForgotPassword";
-import ResetPassword from "./pages/ResetPassword";
-
 import AuthorLayout from "./pages/Author/AuthorLayout";
 import AuthorBooks from "./pages/Author/AuthorBooks";
-import BookDetails from "./pages/BookDetails";
-import SearchResults from "./components/SearchResults";
+const MySales = lazy(() => import("./pages/Author/MySales"));
 
-import Loader from "./components/Loader"; // ✅ global loader
+// USER Pages
+const DashBoard = lazy(() => import("./pages/User/DashBoard"));
+const MyPurchases = lazy(() => import("./pages/User/MyPurchases"));
+const Profile = lazy(() => import("./pages/User/Profile"));
+
+import ScrollToTop from "./components/ScrollToTop";
+
+//Static Pages
+import About from "./pages/Static/About";
+import ChatBot from "./pages/Chat/ChatBot.jsx";
+import SearchResults from "./components/search/SearchResults.jsx";
+import store from "./redux/store";
 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./App.css";
+
+import { Provider } from "react-redux";
+import { useSelector } from "react-redux";
+import Loader from "./components/ui/Loader.jsx";
 
 // ===================================================================
 // SEPARATE COMPONENT TO HANDLE authReady LOADING
 // ===================================================================
 
 function AppContent() {
-  const { authReady } = useAuth();
-
-  // 🔥 Global loader before the entire app loads
-  if (!authReady) {
-    return <Loader />;
-  }
-
   return (
     <>
       <BrowserRouter>
         <ScrollToTop />
-        <AppRoutes />
+
+        <AppRoutes Suspense={<Loader />} />
       </BrowserRouter>
 
       {/* Toast Notifications */}
@@ -82,7 +92,7 @@ function AppContent() {
 // ===================================================================
 
 function AppRoutes() {
-  const { user } = useAuth();
+  const user = useSelector((state) => state.auth.user);
 
   // AUTHOR ROUTES
   if (user?.role === "author") {
@@ -193,6 +203,14 @@ function AppRoutes() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/chatbot"
+          element={
+            <ProtectedRoute>
+              <ChatBot />
+            </ProtectedRoute>
+          }
+        />
 
         <Route
           path="/mypurchases"
@@ -213,8 +231,8 @@ function AppRoutes() {
 
 export default function App() {
   return (
-    <AuthProvider>
+    <Provider store={store}>
       <AppContent />
-    </AuthProvider>
+    </Provider>
   );
 }

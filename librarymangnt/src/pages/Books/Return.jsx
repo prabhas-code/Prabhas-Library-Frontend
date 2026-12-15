@@ -30,6 +30,7 @@ const Return = () => {
       console.info("[Return] Request succeeded", {
         apiHost,
         status: response.status,
+        emailNotification: response.data.emailNotification || "not reported",
       });
       toast.success(response.data.message);
       navigate("/returned");

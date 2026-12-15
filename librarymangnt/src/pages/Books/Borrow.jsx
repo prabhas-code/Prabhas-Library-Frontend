@@ -33,7 +33,11 @@ const Borrow = () => {
         book_id: book._id,
       };
       const response = await api.post("/borrow", postData);
-      console.info("[Borrow] Request succeeded", { apiHost, status: response.status });
+      console.info("[Borrow] Request succeeded", {
+        apiHost,
+        status: response.status,
+        emailNotification: response.data.emailNotification || "not reported",
+      });
       toast.success(response.data.message || "Book Borrowed Successfully");
       navigate("/borrowed");
     } catch (error) {

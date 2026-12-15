@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Star } from "lucide-react";
 
 import axios from "axios";
@@ -7,6 +7,7 @@ import { useSelector } from "react-redux";
 
 const Borrow = () => {
   const { state } = useLocation();
+  const navigate = useNavigate();
   const user = useSelector((state) => state.auth.user);
   const backendURL = import.meta.env.VITE_BACKEND_API_URL;
   // console.log("user", user);
@@ -35,6 +36,7 @@ const Borrow = () => {
 
       // console.log("borrow message", response.data.message);
       toast.success(response.data.message || "Book Borrowed Successfully");
+      navigate("/borrowed");
     } catch (error) {
       console.log("error borrowing book", error);
       toast.error(error.response.data.message);

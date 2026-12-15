@@ -1,5 +1,5 @@
 // import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import axios from "axios";
@@ -7,6 +7,7 @@ import { useSelector } from "react-redux";
 // import api from "../components/Api.jsx";
 
 const Return = () => {
+  const navigate = useNavigate();
   const user = useSelector((state) => state.auth.user);
 
   const backendURL = import.meta.env.VITE_BACKEND_API_URL;
@@ -29,6 +30,7 @@ const Return = () => {
       );
       // console.log("book return response", response);
       toast.success(response.data.message);
+      navigate("/returned");
     } catch (error) {
       console.error(
         "Error returning book",

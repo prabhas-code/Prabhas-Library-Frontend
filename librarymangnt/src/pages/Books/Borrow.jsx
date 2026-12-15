@@ -1,15 +1,14 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { Star } from "lucide-react";
 
-import axios from "axios";
 import { toast } from "react-toastify";
 import { useSelector } from "react-redux";
+import api from "../../services/api.js";
 
 const Borrow = () => {
   const { state } = useLocation();
   const navigate = useNavigate();
   const user = useSelector((state) => state.auth.user);
-  const backendURL = import.meta.env.VITE_BACKEND_API_URL;
   // console.log("user", user);
 
   const { book } = state || {};
@@ -23,23 +22,29 @@ const Borrow = () => {
   }
 
   const hanldeBorrrow = async () => {
+    let apiHost = "missing or invalid";
     try {
+      apiHost = api.defaults.baseURL
+        ? api.defaults.baseURL.replace(/^https?:\/\//, "").split("/")[0]
+        : "missing";
+      console.info("[Borrow] Sending request", { apiHost });
       const postData = {
         user_id: user._id,
         book_id: book._id,
       };
-      const response = await axios.post(`${backendURL}/borrow`, postData, {
-        withCredentials: true,
-      });
-
-      // console.log("data", response.data);
-
-      // console.log("borrow message", response.data.message);
+      const response = await api.post("/borrow", postData);
+      console.info("[Borrow] Request succeeded", { apiHost, status: response.status });
       toast.success(response.data.message || "Book Borrowed Successfully");
       navigate("/borrowed");
     } catch (error) {
-      console.log("error borrowing book", error);
-      toast.error(error.response.data.message);
+      const message =
+        error.response?.data?.message || error.message || "Borrow request failed";
+      console.error("[Borrow] Request failed", {
+        apiHost,
+        status: error.response?.status || "no response",
+        message,
+      });
+      toast.error(message);
     }
   };
   return (

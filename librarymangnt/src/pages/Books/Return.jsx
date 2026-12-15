@@ -2,15 +2,13 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
-import axios from "axios";
 import { useSelector } from "react-redux";
-// import api from "../components/Api.jsx";
+import api from "../../services/api.js";
 
 const Return = () => {
   const navigate = useNavigate();
   const user = useSelector((state) => state.auth.user);
 
-  const backendURL = import.meta.env.VITE_BACKEND_API_URL;
   // console.log("user", user);
 
   const { state } = useLocation();
@@ -19,24 +17,34 @@ const Return = () => {
   // console.log("return item", item);
 
   const handleReturn = async () => {
+    let apiHost = "missing or invalid";
     try {
+      apiHost = api.defaults.baseURL
+        ? api.defaults.baseURL.replace(/^https?:\/\//, "").split("/")[0]
+        : "missing";
+      console.info("[Return] Sending request", { apiHost });
       // ✅ Corrected: Send the transaction ID in a JSON object
-      const response = await axios.post(
-        `${backendURL}/return`,
-        { transaction_id: item._id },
-        {
-          withCredentials: true,
-        },
-      );
-      // console.log("book return response", response);
+      const response = await api.post("/return", {
+        transaction_id: item._id,
+      });
+      console.info("[Return] Request succeeded", {
+        apiHost,
+        status: response.status,
+      });
       toast.success(response.data.message);
       navigate("/returned");
     } catch (error) {
+      const message =
+        error.response?.data?.message || error.message || "Return request failed";
       console.error(
-        "Error returning book",
-        error.response?.data?.message || error.message,
+        "[Return] Request failed",
+        {
+          apiHost,
+          status: error.response?.status || "no response",
+          message,
+        },
       );
-      toast.error(error.response?.data?.message || "Something went wrong.");
+      toast.error(message);
     }
   };
   return (
